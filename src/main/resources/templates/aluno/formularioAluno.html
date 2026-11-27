@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Aluno - Sistema Novo Siga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/academia.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments/header :: headerPrincipal}"></header>
+
+    <main class="container">
+
+                <!-- RECURSO DE ENCONTRABILIDADE: BREADCRUMB (MIGALHAS DE PÃO) -->
+        <nav aria-label="breadcrumb" class="academic-breadcrumb">
+            <ol class="breadcrumb-trail">
+                <li class="breadcrumb-node">
+                    <a th:href="@{/}" title="Página Inicial"><i class="fa-solid fa-house"></i><span>Início</span></a>
+                </li>
+                <li class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="breadcrumb-node">
+                    <a th:href="@{/alunos/listar}"><i class="fa-solid fa-user-graduate"></i><span>Alunos</span></a>
+                </li>
+                <li class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="breadcrumb-node active" aria-current="page">
+                    <span th:text="${aluno.idAluno != null ? 'Editar Aluno #' + aluno.idAluno : 'Novo Aluno'}">Formulário de Aluno</span>
+                </li>
+            </ol>
+            <a th:href="@{/alunos/listar}" class="btn-breadcrumb-back" title="Voltar para Lista de Alunos"><i class="fa-solid fa-arrow-left"></i><span>Voltar</span></a>
+        </nav>
+
+        <div class="page-title">
+            <h2>Formulário de Aluno</h2>
+            <p>Preencha as informações cadastrais abaixo para registrar ou atualizar os dados do aluno.</p>
+        </div>
+
+        <div class="form-card">
+            <form th:action="@{/alunos/salvar}" method="post" th:object="${aluno}" enctype="multipart/form-data">
+
+                <input type="hidden" name="idAluno" th:field="*{idAluno}">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Dados Pessoais e Acadêmicos</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="nomeAluno">Nome Completo *</label>
+                        <input type="text" id="nomeAluno" name="nomeAluno" th:field="*{nomeAluno}" placeholder="Digite o nome completo do aluno" required maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpfAluno">CPF *</label>
+                        <input type="text" id="cpfAluno" name="cpfAluno" th:field="*{cpfAluno}" placeholder="000.000.000-00" required maxlength="14">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefoneAluno">Telefone / WhatsApp *</label>
+                        <input type="text" id="telefoneAluno" name="telefoneAluno" th:field="*{telefoneAluno}" placeholder="(00) 00000-0000" required maxlength="15">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="curso">Curso Matriculado *</label>
+                        <select id="curso" th:field="*{curso}" required>
+                            <option value="" disabled selected>Selecione um curso</option>
+                            <option th:each="curso : ${cursos}" th:value="${curso.idCurso}" th:text="${curso.nomeCurso}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Endereço Residencial</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cepAluno">CEP (Busca automática via ViaCEP) *</label>
+                        <input type="text" id="cepAluno" name="cepAluno" th:field="*{cepAluno}" placeholder="00000-000" required maxlength="9">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bairroAluno">Bairro *</label>
+                        <input type="text" id="bairroAluno" name="bairroAluno" th:field="*{bairroAluno}" placeholder="Digite o bairro" required maxlength="40">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="enderecoAluno">Logradouro (Rua, Avenida, Número, Complemento) *</label>
+                        <input type="text" id="enderecoAluno" name="enderecoAluno" th:field="*{enderecoAluno}" placeholder="Ex: Rua das Flores, 123 - Apto 4" required maxlength="40">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cidadeAluno">Cidade *</label>
+                        <input type="text" id="cidadeAluno" name="cidadeAluno" th:field="*{cidadeAluno}" placeholder="Digite a cidade" required maxlength="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estadoAluno">Estado (UF) *</label>
+                        <input type="text" id="estadoAluno" name="estadoAluno" th:field="*{estadoAluno}" placeholder="SP" maxlength="2" required>
+                    </div>
+                </div>
+
+                <div class="photo-section">
+                    <div class="section-title">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Foto do Aluno</span>
+                    </div>
+
+                    <div class="photo-box">
+                        <div class="photo-icon" th:if="${aluno.fotoAluno == null}" id="photo-preview-placeholder">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <img th:if="${aluno.fotoAluno != null}" th:src="@{/alunos/foto/{id}(id=${aluno.idAluno})}" id="photo-preview-img" class="photo-preview" alt="Foto do aluno">
+                        <img th:if="${aluno.fotoAluno == null}" id="photo-preview-img" class="photo-preview" style="display: none;" alt="Prévia da foto">
+
+                        <div class="photo-content">
+                            <label for="foto">Selecionar arquivo de foto</label>
+                            <small>Formatos aceitos: JPG, JPEG e PNG. Tamanho máximo recomendado: 2 MB.</small>
+                        </div>
+
+                        <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a th:href="@{/alunos/listar}" class="btn btn-back">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Voltar</span>
+                    </a>
+
+                    <button type="submit" class="btn btn-save">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Salvar Aluno</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <footer class="footer">
+            <div>Sistema Novo Siga • Gestão Acadêmica Integrada</div>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script th:src="@{/js/mascaras.js}" defer></script>
+</body>
+</html>
+

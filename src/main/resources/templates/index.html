@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Novo Siga - Gestão Acadêmica Integrada</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/academia.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments/header :: headerPrincipal}"></header>
+
+    <main class="container">
+
+        <!-- HERO SECTION COM IDENTIDADE MODERNA -->
+        <section class="welcome">
+            <div class="hero-badge">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Sistema Novo Siga 2.0 • Gestão Acadêmica Inteligente</span>
+            </div>
+            <h2>Painel de Gestão e Operações</h2>
+            <p>Selecione um dos módulos abaixo para consultar, registrar e administrar dados da instituição com segurança, rastreabilidade e encontrabilidade instantânea.</p>
+
+            <div sec:authorize="!isAuthenticated()" class="auth-callout">
+                <div class="auth-callout-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="auth-callout-text">
+                    <strong>Acesso Seguro:</strong> Os módulos acadêmicos e gerenciais exigem autenticação ativa. Faça login ou cadastre-se para acessar os recursos completos.
+                </div>
+                <a th:href="@{/login}" class="btn-callout">
+                    <i class="fa-solid fa-key"></i>
+                    <span>Acessar Conta</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- KPI / QUICK STATS BAR -->
+        <section class="dashboard-stats-grid" sec:authorize="isAuthenticated()">
+            <div class="stat-kpi-card">
+                <div class="stat-kpi-icon aluno">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="stat-kpi-content">
+                    <span class="stat-kpi-value" th:text="${totalAlunos != null ? totalAlunos : 0}">0</span>
+                    <span class="stat-kpi-label">Alunos</span>
+                </div>
+            </div>
+
+            <div class="stat-kpi-card">
+                <div class="stat-kpi-icon professor">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div class="stat-kpi-content">
+                    <span class="stat-kpi-value" th:text="${totalProfessores != null ? totalProfessores : 0}">0</span>
+                    <span class="stat-kpi-label">Professores</span>
+                </div>
+            </div>
+
+            <div class="stat-kpi-card">
+                <div class="stat-kpi-icon curso">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="stat-kpi-content">
+                    <span class="stat-kpi-value" th:text="${totalCursos != null ? totalCursos : 0}">0</span>
+                    <span class="stat-kpi-label">Cursos</span>
+                </div>
+            </div>
+
+            <div class="stat-kpi-card">
+                <div class="stat-kpi-icon disciplina">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div class="stat-kpi-content">
+                    <span class="stat-kpi-value" th:text="${totalDisciplinas != null ? totalDisciplinas : 0}">0</span>
+                    <span class="stat-kpi-label">Disciplinas</span>
+                </div>
+            </div>
+
+            <div class="stat-kpi-card">
+                <div class="stat-kpi-icon produto">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="stat-kpi-content">
+                    <span class="stat-kpi-value" th:text="${totalProdutos != null ? totalProdutos : 0}">0</span>
+                    <span class="stat-kpi-label">Produtos</span>
+                </div>
+            </div>
+
+            <div class="stat-kpi-card">
+                <div class="stat-kpi-icon pedido">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div class="stat-kpi-content">
+                    <span class="stat-kpi-value" th:text="${totalPedidos != null ? totalPedidos : 0}">0</span>
+                    <span class="stat-kpi-label">Pedidos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU GRID DE MÓDULOS -->
+        <section class="menu-grid">
+
+            <a th:href="@{/alunos/listar}" class="menu-card" title="Acessar Módulo de Alunos">
+                <div class="icon">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Gerenciar Alunos</h3>
+                    <p>Consulte prontuários, cadastre novos estudantes e gerencie matrículas ativas.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/alunos/alunos-por-curso}" class="menu-card" title="Acessar Alunos por Curso">
+                <div class="icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Alunos por Curso</h3>
+                    <p>Visualização agrupada e filtrada de estudantes distribuídos pelas graduações.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/relatorios/alunos}" class="menu-card" title="Acessar Relatórios">
+                <div class="icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Relatórios Gerenciais</h3>
+                    <p>Emissão consolidada de relatórios acadêmicos e exportação para PDF.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/professores/listar}" class="menu-card" title="Acessar Módulo de Professores">
+                <div class="icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Corpo Docente</h3>
+                    <p>Consulte professores, titulações acadêmicas, contatos e vinculação departamental.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/cursos/listar}" class="menu-card" title="Acessar Módulo de Cursos">
+                <div class="icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Cursos de Graduação</h3>
+                    <p>Gerencie cursos superiores, projetos pedagógicos e cargas horárias totais.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/disciplinas/listar}" class="menu-card" title="Acessar Módulo de Disciplinas">
+                <div class="icon">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Grade Curricular</h3>
+                    <p>Disciplinas cadastradas, siglas, cargas e professores responsáveis.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/produtos/listar}" class="menu-card" title="Acessar Módulo de Produtos">
+                <div class="icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Catálogo de Produtos</h3>
+                    <p>Produtos acadêmicos, marcas, modelos, precificação e fotos ilustrativas.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/pedidos/listar}" class="menu-card" title="Acessar Módulo de Pedidos">
+                <div class="icon">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Pedidos de Compra</h3>
+                    <p>Histórico de solicitações, cálculo de subtotais e controle financeiro integrado.</p>
+                </div>
+                <div class="arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+        </section>
+
+        <footer class="footer">
+            <div><strong>Sistema Novo Siga</strong> • Plataforma Integrada de Gestão Acadêmica</div>
+            <small style="color: var(--text-muted);">Ambiente Seguro • Versão 2.0 • Encontrabilidade Ativa</small>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>

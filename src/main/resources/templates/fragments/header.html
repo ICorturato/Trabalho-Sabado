@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <header class="header" th:fragment="headerPrincipal">
+        <div class="header-container">
+            
+            <div class="logo-area">
+                <a th:href="@{/}">
+                    <div class="logo" title="Sistema Novo Siga">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Novo Siga</h1>
+                        <span>Gestão Acadêmica</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav" sec:authorize="isAuthenticated()">
+                <a th:href="@{/}" class="nav-link-item" title="Página Inicial">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Início</span>
+                </a>
+                <a th:href="@{/alunos/listar}" class="nav-link-item" title="Alunos">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Alunos</span>
+                </a>
+                <a th:href="@{/professores/listar}" class="nav-link-item" title="Professores">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Professores</span>
+                </a>
+                <a th:href="@{/cursos/listar}" class="nav-link-item" title="Cursos">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Cursos</span>
+                </a>
+                <a th:href="@{/disciplinas/listar}" class="nav-link-item" title="Disciplinas">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Disciplinas</span>
+                </a>
+                <a th:href="@{/produtos/listar}" class="nav-link-item" title="Produtos">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Produtos</span>
+                </a>
+                <a th:href="@{/pedidos/listar}" class="nav-link-item" title="Pedidos">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a th:href="@{/relatorios/alunos}" class="nav-link-item" title="Relatórios">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Relatórios</span>
+                </a>
+            </nav>
+
+            <div class="header-auth">
+                <div sec:authorize="isAuthenticated()" class="auth-logged-area">
+                    <div class="user-badge" th:title="${usuarioLogado != null ? usuarioLogado.nomeUsuario : (usernameLogado != null ? usernameLogado : 'Administrador')}">
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" th:text="${usuarioLogado != null ? usuarioLogado.nomeUsuario : (usernameLogado != null ? usernameLogado : 'Administrador')}">Administrador</span>
+                            <span class="user-role" th:text="${usuarioLogado != null && usuarioLogado.role == 'ROLE_ADMIN' ? 'Admin' : 'Usuário'}">Admin</span>
+                        </div>
+                    </div>
+                    <form th:action="@{/logout}" method="post" class="logout-form">
+                        <button type="submit" class="btn-logout" title="Encerrar Sessão">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Sair</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div sec:authorize="!isAuthenticated()" class="auth-guest-area">
+                    <a th:href="@{/login}" class="btn-nav btn-nav-login">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Entrar</span>
+                    </a>
+                    <a th:href="@{/cadastro}" class="btn-nav btn-nav-register">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Cadastrar</span>
+                    </a>
+                </div>
+
+                <button type="button" class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-nav-dropdown" class="mobile-nav-menu">
+            <div class="mobile-nav-links" sec:authorize="isAuthenticated()">
+                <a th:href="@{/}">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Início</span>
+                </a>
+                <a th:href="@{/alunos/listar}">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Gerenciar Alunos</span>
+                </a>
+                <a th:href="@{/professores/listar}">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Gerenciar Professores</span>
+                </a>
+                <a th:href="@{/cursos/listar}">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Gerenciar Cursos</span>
+                </a>
+                <a th:href="@{/disciplinas/listar}">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Gerenciar Disciplinas</span>
+                </a>
+                <a th:href="@{/produtos/listar}">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Gerenciar Produtos</span>
+                </a>
+                <a th:href="@{/pedidos/listar}">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Gerenciar Pedidos</span>
+                </a>
+                <a th:href="@{/relatorios/alunos}">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Relatórios Gerenciais</span>
+                </a>
+            </div>
+            <div class="mobile-nav-links" sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Entrar no Sistema</span>
+                </a>
+                <a th:href="@{/cadastro}">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Criar Nova Conta</span>
+                </a>
+            </div>
+        </div>
+
+        <script>
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobile-nav-dropdown');
+                if (menu) {
+                    menu.classList.toggle('show');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const currentPath = window.location.pathname;
+                document.querySelectorAll('.nav-link-item').forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === currentPath || (href !== '/' && currentPath.startsWith(href))) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        </script>
+    </header>
+</body>
+</html>

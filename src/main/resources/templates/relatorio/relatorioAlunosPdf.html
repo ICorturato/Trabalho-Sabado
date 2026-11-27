@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"></meta>
+    <title>Relatório de Alunos</title>
+</head>
+<body>
+    <h1>Relatório de Alunos</h1>
+    <table style="border: 1px solid black;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="aluno : ${alunos}">
+                <td th:text="${aluno.nomeAluno}"></td>
+                <td th:text="${aluno.cpfAluno}"></td>
+                <td th:text="${aluno.telefoneAluno}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

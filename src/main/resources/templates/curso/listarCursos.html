@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cursos - Sistema Novo Siga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/academia.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments/header :: headerPrincipal}"></header>
+
+    <main class="container">
+
+        <!-- RECURSO DE ENCONTRABILIDADE: BREADCRUMB (MIGALHAS DE PÃO) -->
+        <nav aria-label="breadcrumb" class="academic-breadcrumb">
+            <ol class="breadcrumb-trail">
+                <li class="breadcrumb-node">
+                    <a th:href="@{/}" title="Página Inicial"><i class="fa-solid fa-house"></i><span>Início</span></a>
+                </li>
+                <li class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="breadcrumb-node active" aria-current="page"><i class="fa-solid fa-book-open"></i><span>Cursos</span></li>
+            </ol>
+            <a th:href="@{/}" class="btn-breadcrumb-back" title="Voltar ao Início"><i class="fa-solid fa-arrow-left"></i><span>Voltar ao Início</span></a>
+        </nav>
+
+        <!-- MENSAGENS DE FEEDBACK (SUCESSO / ERRO) -->
+        <div th:if="${sucesso}" class="alert alert-success alert-dismissible fade show my-3" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i>
+            <strong th:text="${sucesso}">Operação realizada com sucesso!</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+        <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show my-3" role="alert">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+            <strong th:text="${erro}">Ocorreu um erro na operação.</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+
+
+        <div class="page-header">
+            <div class="page-title">
+                <h2>Lista de Cursos</h2>
+                <p>Consulte e gerencie os cursos e graduações cadastrados na instituição.</p>
+            </div>
+
+            <a th:href="@{/cursos/criar}" class="btn-new" title="Cadastrar Novo Curso">
+                <i class="fa-solid fa-plus"></i>
+                <span>Novo Curso</span>
+            </a>
+        </div>
+
+        <!-- RECURSO DE ENCONTRABILIDADE: CAMPO DE PESQUISA COM SUGESTÕES (AUTOCOMPLETE) -->
+        <div class="search-toolbar">
+            <div class="search-box-wrapper" id="search-box-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="table-search-input" placeholder="Pesquisar por nome do curso, descrição..." autocomplete="off">
+                    <button type="button" class="search-clear-btn" id="search-clear-btn" title="Limpar pesquisa">&times;</button>
+                </div>
+                <div class="search-suggestions-dropdown" id="search-suggestions-dropdown" role="listbox"></div>
+            </div>
+            <div class="record-count">
+                Cursos listados: <strong id="table-count-value" th:text="${#lists.size(cursos)}">0</strong>
+            </div>
+        </div>
+
+        <!-- RECURSO DE ENCONTRABILIDADE: FILTROS DE PESQUISA FACETADOS -->
+        <div class="filters-card">
+            <div class="filters-header" data-type="curso">
+                <div class="filters-title">
+                    <i class="fa-solid fa-filter"></i>
+                    <span>Filtros de Pesquisa de Cursos</span>
+                </div>
+                <div class="record-count">
+                    <span>Filtre por carga horária curricular ou ordene</span>
+                </div>
+            </div>
+
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="fa-regular fa-clock"></i> Carga Horária (Horas)</label>
+                    <div class="filter-price-range">
+                        <input type="number" id="filter-min-input" class="form-control" placeholder="Mínimo (h)" step="100" min="0">
+                        <span>até</span>
+                        <input type="number" id="filter-max-input" class="form-control" placeholder="Máximo (h)" step="100" min="0">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-sort"><i class="fa-solid fa-arrow-down-wide-short"></i> Ordenar por</label>
+                    <select id="filter-sort" class="form-select">
+                        <option value="default">Padrão (Cadastro)</option>
+                        <option value="name-asc">Nome do Curso (A-Z)</option>
+                        <option value="name-desc">Nome do Curso (Z-A)</option>
+                        <option value="hours-desc">Maior Carga Horária</option>
+                        <option value="hours-asc">Menor Carga Horária</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <button type="button" id="btn-clear-filters" class="btn-clear-filters" title="Redefinir todos os filtros">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Limpar Filtros</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="active-filters-bar" id="active-filters-container" style="display: none;">
+                <span class="active-filters-label">Filtros Ativos:</span>
+                <div id="active-filters-list" class="d-flex align-items-center flex-wrap gap-2"></div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Cursos Cadastrados</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Nome do Curso</th>
+                            <th>Descrição</th>
+                            <th>Carga Horária</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="curso : ${cursos}" th:attr="data-id=${curso.idCurso}, data-attr1=${curso.nomeCurso}">
+                            <td class="student-name" th:text="${curso.nomeCurso}"></td>
+                            <td th:text="${curso.descricaoCurso}"></td>
+                            <td>
+                                <span class="carga-horaria">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <span th:text="${curso.cargaHoraria + ' horas'}"></span>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a th:href="@{/cursos/editar/{id}(id=${curso.idCurso})}" class="btn-action btn-edit" title="Editar Curso">
+                                        <i class="fa-solid fa-pen"></i>
+                                        <span>Editar</span>
+                                    </a>
+                                    <a th:href="@{/cursos/excluir/{id}(id=${curso.idCurso})}" class="btn-action btn-delete" onclick="return confirm('Deseja realmente excluir este curso?')" title="Excluir Curso">
+                                        <i class="fa-solid fa-trash"></i>
+                                        <span>Excluir</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(cursos)}" class="empty-row">
+                            <td colspan="4">Nenhum curso cadastrado até o momento.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div>Sistema Novo Siga • Gestão Acadêmica Integrada</div>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script th:src="@{/js/mascaras.js}" defer></script>
+    <script th:src="@{/js/busca-filtros-universal.js}" defer></script>
+</body>
+</html>
