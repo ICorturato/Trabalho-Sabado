@@ -8,9 +8,9 @@
 
 ## 👥 Identificação da Equipe
 
-- **Integrante 1:** [Nome Completo do Estudante]
-- **Integrante 2:** [Nome Completo do Estudante]
-- **Integrante 3:** [Nome Completo do Estudante]
+- **Integrante 1:** Igor Teixeira Corturato
+- **Integrante 2:** Elisa Mendonça Rodrigues
+- **Integrante 3:** Clara Mendonça Rodrigues
 
 ---
 
@@ -118,23 +118,4 @@ A aplicação conta com uma **suíte completa e universal de encontrabilidade** 
      - **Login:** `admin`
      - **Senha:** `admin123`
 
----
 
-## 📊 Roteiro para a Apresentação de Slides (Entrega 2)
-
-Para a apresentação de slides exigida na **Entrega 2**, recomenda-se a seguinte estrutura:
-
-1. **Slide 1 - Capa:** Título do trabalho, disciplina, professor e identificação dos integrantes.
-2. **Slide 2 - Contextualização do Projeto:** Apresentação do Sistema Novo Siga (finalidade institucional, módulos acadêmicos e catálogo).
-3. **Slide 3 - Escolha dos Recursos de Encontrabilidade:** Justificativa da seleção dos recursos (Filtros de Pesquisa, Breadcrumbs e Sugestões de Busca).
-4. **Slide 4 - Recurso 1: Breadcrumb (Migalhas de Pão):**
-   - Print da tela demonstrando a trilha (`Início > Produtos > Novo Produto`).
-   - Explicação técnica (HTML semântico, ARIA, CSS responsivo) e ganho de orientação espacial.
-5. **Slide 5 - Recurso 2: Sugestões de Busca (Autocomplete):**
-   - Print do dropdown com destaque de termos digitados e miniaturas.
-   - Explicação do endpoint `/produtos/api/sugestoes`, debounce e navegação por teclado.
-6. **Slide 6 - Recurso 3: Filtros de Pesquisa Multifacetados:**
-   - Print dos filtros por marca, faixa de preço, ordenação e chips ativos.
-   - Demonstração do cruzamento de critérios e feedback visual ao usuário.
-7. **Slide 7 - Demonstração Prática ao Vivo:** Navegação funcional nos recursos pelo sistema em execução.
-8. **Slide 8 - Conclusão e Considerações Finais:** Benefícios práticos na experiência do usuário e principais aprendizados.
